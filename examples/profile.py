@@ -25,9 +25,7 @@ def main():
     p.add_argument("--height", type=int, default=518)
     p.add_argument("--width", type=int, default=518)
     p.add_argument("--output", default="outputs/profile.json")
-    p.add_argument(
-        "--trace", help="Optional Chrome trace path; keep outside the submitted code package"
-    )
+    p.add_argument("--trace", help="Optional Chrome trace path, e.g. outputs/profile.trace.json")
     a = p.parse_args()
     if not torch.cuda.is_available() or a.repeats < 1 or a.warmup < 0:
         p.error("CUDA, repeats>=1 and warmup>=0 required")

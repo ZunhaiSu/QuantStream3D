@@ -46,7 +46,7 @@ def main():
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--size", type=int, default=56)
     p.add_argument("--skip-training", action="store_true")
-    p.add_argument("--report", help="Optional runtime JSON path, outside the submitted source")
+    p.add_argument("--report", help="Optional runtime JSON path, e.g. outputs/validation.json")
     a = p.parse_args()
     if not torch.cuda.is_available() or a.size < 28 or a.size % 14:
         p.error("CUDA and a patch-aligned image size >=28 required")

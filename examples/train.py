@@ -53,10 +53,21 @@ def main():
         )
     dataset = ClipDataset(a.manifest, a.views)
     output = Path(a.output)
+    output_error = [None]
     if rank == 0:
-        output.mkdir(parents=True, exist_ok=False)
+        try:
+            output.mkdir(parents=True, exist_ok=False)
+        except OSError as error:
+            output_error[0] = str(error)
     if world > 1:
-        dist.barrier()
+        dist.broadcast_object_list(output_error, src=0)
+    if output_error[0] is not None:
+        if world > 1:
+            dist.destroy_process_group()
+        raise RuntimeError(
+            "Cannot create the training output directory; choose a new --output path. "
+            + output_error[0]
+        )
     try:
         for step in range(a.steps):
             views = [

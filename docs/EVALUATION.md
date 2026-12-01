@@ -47,7 +47,8 @@ ships focused TUM/depth examples rather than claiming all benchmark pipelines.
 
 ## Comparisons
 
-Keep original unrotated FP, matched unquantized H, PTQ packed cache, and a QAD
-checkpoint distinct. Report absolute ATE/RPE and relative differences to the
-matched unquantized control. Retain worse metrics and failures. A reduction in
-one metric or one 90-frame clip is not evidence of uniform full-TUM recovery.
+Full-method evaluation uses the adapted checkpoint and fixed mixed-precision
+policy. Original unrotated inference, an unquantized H64 control, and quantized
+inference without adaptation serve different comparisons. Keep input frames,
+preprocessing, alignment, and aggregation matched when reporting ATE/RPE or
+relative changes.

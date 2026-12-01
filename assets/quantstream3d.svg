@@ -1,18 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 112" role="img" aria-labelledby="title">
-  <title id="title">QuantStream3D: geometric memory in low bits</title>
-  <g stroke="#44566d" stroke-width="2.8" stroke-linejoin="round">
-    <path d="M15 38 45 21 75 38 45 56Z" fill="#bdeef3"/>
-    <path d="M15 38V73L45 91V56Z" fill="#00acc1"/>
-    <path d="M45 56 75 38V73L45 91Z" fill="#008b9b"/>
-    <path d="M68 57 98 40 128 57 98 75Z" fill="#bdeef3"/>
-    <path d="M68 57V92L98 109V75Z" fill="#00acc1"/>
-    <path d="M98 75 128 57V92L98 109Z" fill="#008b9b"/>
-    <path d="M68 18 98 1 128 18 98 36Z" fill="#fff1a8"/>
-    <path d="M68 18V53L98 70V36Z" fill="#ffc400"/>
-    <path d="M98 36 128 18V53L98 70Z" fill="#e4a700"/>
-  </g>
-  <g fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="middle">
-    <text x="30" y="71">2</text><text x="83" y="90">2</text>
-  </g>
-  <text x="83" y="51" fill="#44566d" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" text-anchor="middle">4</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" role="img" aria-labelledby="title">
+  <title id="title">QuantStream3D</title>
+  <defs>
+    <linearGradient id="memory" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#36d7db"/><stop offset="1" stop-color="#008a9e"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#memory)" fill-rule="evenodd" d="M72 10 124 40V100L72 130 20 100V40ZM72 39 45 55V85L72 101 99 85V55Z"/>
+  <path fill="#66e1df" d="M20 40 72 10 124 40 99 55 72 39 45 55Z"/>
+  <path fill="#007f94" d="M124 40V100L72 130V101L99 85V55Z"/>
+  <path d="M91 91C101 101 112 108 128 118" fill="none" stroke="#ffc400" stroke-width="13" stroke-linecap="round"/>
 </svg>

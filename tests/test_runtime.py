@@ -88,3 +88,12 @@ def test_exception_restores_instance_methods():
         with QuantizedCache(model, policy=QuantizationPolicy(2, 1)):
             raise RuntimeError("injected application error")
     assert model.aggregator.global_blocks[0].attn.forward == original
+
+
+def test_cuda_backend_rejects_cpu_before_patching(monkeypatch):
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    model = Model()
+    original = model.aggregator.global_blocks[0].attn.forward
+    with pytest.raises(RuntimeError, match="requires CUDA"):
+        QuantizedCache(model, backend="triton", policy=QuantizationPolicy(2, 1))
+    assert model.aggregator.global_blocks[0].attn.forward == original

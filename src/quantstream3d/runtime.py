@@ -49,6 +49,10 @@ class QuantizedCache:
             raise ValueError("Unsupported cache mode or backend")
         if backend == "triton" and (mode != "packed" or self.policy.grouping != "KCVC"):
             raise ValueError("Triton path supports packed KCVC inference only")
+        if backend == "triton" and not torch.cuda.is_available():
+            raise RuntimeError(
+                "The Triton backend requires CUDA. Use backend='torch' for the CPU reference."
+            )
         self.mode, self.backend = mode, backend
         self.blocks = model.aggregator.global_blocks
         if len(self.blocks) != self.policy.layers or model.aggregator.patch_start_idx != 5:
