@@ -28,9 +28,9 @@ Bohan Sun · Hansen Feng · Ruihan Hu · Yik-Chung Wu · Ngai Wong<br>
 
 ## 🔍 Overview
 
-Streaming visual geometry transformers recover depth, camera motion, and 3D structure by reading an expanding history of cross-view KV states. Compressing that history requires more than reducing tensor reconstruction error: geometric evidence has **nonuniform sensitivity to quantization**, and compressed history can create a **mismatch with the geometric computation that consumes it**.
+Streaming visual geometry transformers recover depth, camera motion, and 3D structure from historical cross-view KV states, but growing caches limit long-sequence inference. We systematically characterize KV quantization in streaming geometry and identify **Nonuniform Geometric Sensitivity** across precision choices and cache locations, together with **Cache–Geometry Mismatch** between quantized history and pretrained geometric computation.
 
-Guided by a systematic characterization, **QuantStream3D** brings together two core mechanisms:
+We propose **QuantStream3D**, a geometry-aligned framework built around two core mechanisms:
 
 - **Geometry-Guided Mixed-Precision KV Quantization** preserves sensitive cross-view evidence through per-channel K/V quantization, selective 2/4-bit precision, and paired Q/K rotation.
 - **Geometry-Aligned Quantization-Aware Distillation** jointly adapts transformer blocks and geometry heads on student-generated quantized history, aligning current predictions and future cache writes with compressed memory.
@@ -131,7 +131,19 @@ Outputs contain camera pose, depth, depth confidence, 3D points, and point confi
 
 Use `--backend torch` for the reference packed implementation. Both backends use the same quantization policy. An original upstream checkpoint can exercise the backend, but **the paper's full method uses the adapted checkpoint**.
 
-### 3. Use the adapter in Python
+### 3. View the reconstructed scene
+
+Export a colored point cloud without installing an additional visualization library:
+
+```bash
+python examples/export_pointcloud.py \
+  --predictions outputs/my_sequence.npz --images data/my_sequence/rgb \
+  --output outputs/my_sequence.ply
+```
+
+Open the PLY in MeshLab, CloudCompare, or your preferred 3D viewer. The helper supports both backbones; its sampling and confidence filter are for visualization.
+
+### 4. Use the adapter in Python
 
 ```python
 import torch

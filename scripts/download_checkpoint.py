@@ -8,8 +8,6 @@ from quantstream3d.checkpoints import sha256_file
 
 
 def main():
-    from huggingface_hub import snapshot_download
-
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["streamvggt", "stream3r"], required=True)
     parser.add_argument("--output", default="checkpoints")
@@ -19,6 +17,8 @@ def main():
     entry = manifest["models"][args.model]
     if entry["status"] != "published":
         parser.error("Weight upload is not complete. See docs/CHECKPOINTS.md for current status.")
+    from huggingface_hub import snapshot_download
+
     target = Path(args.output) / f"quantstream3d_{args.model}"
     snapshot_download(
         repo_id=entry["hf_repo_id"],

@@ -2,11 +2,11 @@
 
 ## Quantization and bit policy
 
-The default is KCVC: independently for each frame, head and channel, take a
-group of 64 adjacent tokens. Pad the last token group by repeating its final
-real token. Never concatenate different original frames into one quantization
-group. The utility codec also exposes KTVT, which groups 64 channels within one
-token; it is explicit and is not the default StreamVGGT recipe.
+The default uses per-channel quantization for both keys and values (KCVC).
+Each group contains 64 adjacent tokens from one original frame, head, and
+channel. Repeat the final real token to pad an incomplete group. Frame
+boundaries are preserved. The utility quantizer also supports per-token K/V
+quantization (KTVT), grouping 64 channels within one token.
 
 For a group with minimum `lo`, maximum `hi`, and `L = 2**bits - 1`:
 
@@ -22,10 +22,10 @@ For a constant group, store `scale=1`, `zero=-lo`, and zero codes. INT2 uses
 four codes per byte and INT4 uses two, least-significant code first. Quantizer
 clamping is part of affine RTN; invalid NaN/Inf inputs are rejected, not cleaned.
 
-Ordinary history uses K2V2. The original first frame **or** global layer 14
-(zero based) uses K4V4. There is no special-token FP exemption, learned
-quantizer, residual FP window, weight quantization or query quantization in this
-recipe. The marker is a retained uint8 tensor, and its byte is counted.
+Ordinary history uses 2-bit K/V. Writes from the original first frame **or**
+`global_blocks[14]` use 4-bit K/V. Camera, register, and patch tokens follow
+the same rule. Model weights and queries retain their native precision.
+The retained uint8 precision marker is included in storage accounting.
 
 ## Rotation
 
@@ -58,7 +58,7 @@ head's separate native cache is unchanged.
   history-plus-current operands using integer addresses and a temporary
   descriptor table. Native PyTorch SDPA performs attention afterward.
 
-The kernel bodies are retained from the evaluated implementation. The public
-wrappers use the small payload dataclasses in this package. Run the supplied
-CUDA byte-parity tests before using this refactored integration for measurement.
-There is no silent fallback from `--backend triton` to a different algorithm.
+Both backends share the same affine grid and cache update rule. CUDA tests
+verify packed bytes, reconstructed operands, and paired rotation against the
+Torch reference. Selecting `--backend triton` requires CUDA and Triton;
+unsupported inputs raise an error rather than changing the algorithm.
