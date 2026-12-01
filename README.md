@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/quantstream3d.svg" width="94" alt="QuantStream3D">
+<img src="assets/logo.svg" width="94" alt="QuantStream3D">
 
 # QuantStream3D
 ### Geometry-Aligned Low-Bit KV Cache Quantization<br>for Streaming Visual Geometry Transformers
@@ -16,6 +16,7 @@ Bohan Sun · Hansen Feng · Ruihan Hu · Yik-Chung Wu · Ngai Wong<br>
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](#installation)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.5%2B-EE4C2C.svg)](#installation)
 [![License](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-4A6572.svg)](LICENSE.txt)
+[![Tests](https://github.com/ZunhaiSu/QuantStream3D/actions/workflows/tests.yml/badge.svg)](https://github.com/ZunhaiSu/QuantStream3D/actions/workflows/tests.yml)
 
 **[Overview](#overview) · [Results](#results) · [Quick Start](#quick-start) · [Checkpoints](#checkpoints) · [Training](#training) · [Citation](#citation)**
 

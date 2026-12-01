@@ -13,7 +13,8 @@ license. Upstream checkpoint and dataset terms still apply separately.
 StreamVGGT's `src/dust3r/losses.py`: MultiLoss, closed_form_scale_and_shift,
 normalize_pointcloud, point_map_to_normal, CameraLoss, DepthOrPmapLoss,
 TrackLoss, and DistillLoss. The objective expressions are unchanged. Only the
-selected definitions and their minimal imports are retained. The unresolved
+selected definitions and their minimal imports are retained; the AMP context
+uses PyTorch's current API. The unresolved
 upstream `check_and_fix_inf_nan` symbol is explicitly bound to a strict finite
 identity: valid tensors are unchanged and invalid values raise an exception.
 
