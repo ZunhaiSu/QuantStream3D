@@ -2,7 +2,7 @@
   "schema_version": 1,
   "models": {
     "streamvggt": {
-      "status": "verified_export_pending_upload",
+      "status": "published",
       "completed_updates": 2000,
       "tensor_count": 1797,
       "tensor_bytes": 5026150064,
@@ -41,10 +41,11 @@
           "bytes": 675
         }
       },
-      "hf_repo_id": "zunhai/QuantStream3D-StreamVGGT"
+      "hf_repo_id": "zunhai/QuantStream3D-StreamVGGT",
+      "hf_revision": "04bf4f5f1ac4bfb6f561bb9d4df1e87292da4bb7"
     },
     "stream3r": {
-      "status": "verified_export_pending_upload",
+      "status": "published",
       "completed_updates": 2000,
       "tensor_count": 1403,
       "tensor_bytes": 4762384480,
@@ -83,7 +84,8 @@
           "bytes": 675
         }
       },
-      "hf_repo_id": "zunhai/QuantStream3D-STream3R"
+      "hf_repo_id": "zunhai/QuantStream3D-STream3R",
+      "hf_revision": "e6270e3aaa1d208db34d251da89baff6d65571b9"
     }
   }
 }

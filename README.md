@@ -116,9 +116,11 @@ python -m pytest -q -m 'not cuda'
 
 ### 2. Run a sequence
 
-Obtain the adapted checkpoint listed below and pass a directory of chronologically named RGB images:
+Download the adapted checkpoint, then pass a directory of chronologically named RGB images:
 
 ```bash
+python scripts/download_checkpoint.py --model streamvggt
+
 python examples/infer.py \
   --upstream third_party/StreamVGGT \
   --checkpoint checkpoints/quantstream3d_streamvggt \
@@ -169,8 +171,15 @@ The release recipe uses **2,000 QAD updates** per backbone. Checkpoint packages 
 
 | Model | Quantization | Release information |
 |:--|:--|:--|
-| QuantStream3D–StreamVGGT | Per-channel K/V, 2/4-bit, paired Q/K H64 | [Hugging Face](https://huggingface.co/zunhai/QuantStream3D-StreamVGGT) · [Status](docs/CHECKPOINTS.md#streamvggt) |
-| QuantStream3D–STream3R | Per-channel K/V, 2/4-bit, paired Q/K H64 | [Hugging Face](https://huggingface.co/zunhai/QuantStream3D-STream3R) · [Status](docs/CHECKPOINTS.md#stream3r) |
+| QuantStream3D–StreamVGGT | Per-channel K/V, 2/4-bit, paired Q/K H64 | [Hugging Face · 5.03 GB](https://huggingface.co/zunhai/QuantStream3D-StreamVGGT) |
+| QuantStream3D–STream3R | Per-channel K/V, 2/4-bit, paired Q/K H64 | [Hugging Face · 4.76 GB](https://huggingface.co/zunhai/QuantStream3D-STream3R) |
+
+```bash
+python scripts/download_checkpoint.py --model streamvggt
+python scripts/download_checkpoint.py --model stream3r
+```
+
+The downloader pins the verified model revisions and checks file sizes and SHA256 digests.
 
 Checkpoints preserve native model-weight precision: **2/4-bit describes the runtime KV cache**, not model-weight compression. See [CHECKPOINTS.md](docs/CHECKPOINTS.md) for download and integrity instructions.
 

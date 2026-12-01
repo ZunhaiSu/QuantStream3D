@@ -11,7 +11,7 @@ paired H64 rotation. Weight tensors are not quantized.
 - **Training:** 2,000 updates, joint transformer-block and geometry-head adaptation.
 - **Backbone:** [StreamVGGT](https://github.com/wzzheng/StreamVGGT).
 - **Recipe:** [streamvggt.json](../configs/streamvggt.json).
-- **Weights:** tensor-exact export verified; publication upload pending.
+- **Weights:** [zunhai/QuantStream3D-StreamVGGT](https://huggingface.co/zunhai/QuantStream3D-StreamVGGT).
 - **Size:** 5.03 GB of tensor data, 1,797 tensors, five safetensors shards.
 
 ## STream3R
@@ -19,12 +19,23 @@ paired H64 rotation. Weight tensors are not quantized.
 - **Training:** 2,000 updates, joint transformer-block and geometry-head adaptation.
 - **Backbone:** [STream3R](https://github.com/NIRVANALAN/STream3R).
 - **Recipe:** the same per-channel 2/4-bit policy and paired Q/K H64.
-- **Weights:** tensor-exact export verified; publication upload pending.
+- **Weights:** [zunhai/QuantStream3D-STream3R](https://huggingface.co/zunhai/QuantStream3D-STream3R).
 - **Size:** 4.76 GB of tensor data, 1,403 tensors, five safetensors shards.
 
-Verified source digests, per-shard SHA256, and exact byte sizes are recorded in
-[the checkpoint manifest](../configs/checkpoints.json). Public download links
-will be added once the model assets have finished uploading.
+Verified source digests, per-file SHA256, exact byte sizes, and immutable model
+revisions are recorded in [the checkpoint manifest](../configs/checkpoints.json).
+Both releases were checked against the source tensors before publication.
+
+From the repository root, download either model with:
+
+```bash
+python scripts/download_checkpoint.py --model streamvggt
+python scripts/download_checkpoint.py --model stream3r
+```
+
+The helper downloads the pinned revision into `checkpoints/quantstream3d_<model>`
+and verifies every declared file. Install the `weights` extra first:
+`python -m pip install -e '.[weights]'`.
 
 ## Loading and verification
 
