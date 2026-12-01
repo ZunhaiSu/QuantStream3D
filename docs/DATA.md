@@ -23,8 +23,7 @@ Each NPZ contains only array data, loaded with `allow_pickle=False`:
 | `valid_mask` | `[10,H,W]` | Boolean validity mask from the actual dataset |
 
 Height/width are fixed within a clip and divisible by 14. Every view must have
-at least one valid pixel. No empty-mask replacement or inferred image-range
-conversion is performed by the trainer. View count can be changed explicitly
+at least one valid pixel. View count can be changed explicitly
 with `--views`; ten views is the reported training convention.
 
 ## Exporting original dataset samples
@@ -57,9 +56,8 @@ dataset split, crops, augmentations and sampling; it must never return test
 clips for training. For multiple datasets, prepare a deterministic manifest in
 the desired mixture/order. The original training used MVS-Synth and
 PointOdyssey-TRAIN in a 1:5 mixture; validation is a separate fixed split.
-Cached NPZ clips freeze the exported augmentation and are a compact example
-interface, not a claim of identical online epoch sampling.
+Cached NPZ clips preserve the exported augmentation; online sampling remains
+controlled by the original dataset factory.
 
-Inference's folder loader is deliberately small. Exact benchmark reproduction
-requires the original benchmark loaders, source-frame indices, crop/resize and
-ground-truth association rules, rather than the demonstration resize.
+For inference preprocessing and benchmark protocols, see
+[EVALUATION.md](EVALUATION.md).

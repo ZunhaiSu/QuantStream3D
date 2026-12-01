@@ -45,14 +45,10 @@ attention and STream3R training are outside this inference entry point.
 
 ## Pruning and benchmark reproduction
 
-The paper additionally evaluates composition with InfiniteVGGT, XStreamVGGT,
-and FrameVGGT. Their original selectors run before survivor quantization;
-original frame identity is retained for first-frame protection. The standalone
-adapters here retain all tokens. They do **not** turn a backbone into one of
-these pruning methods. The experiment-specific pruning integrations need their
-own upstream retention policies and are not included in this initial package.
+The paper also evaluates composition with InfiniteVGGT, XStreamVGGT, and
+FrameVGGT. This package provides standalone full-history adapters; reproducing
+those pruning experiments additionally requires the original selectors and
+experiment-specific integrations, which are not included in this release.
 
-Likewise, the folder inference example is a demonstration loader. Exact paper
-reproduction requires the benchmark's frame selections, preprocessing,
-alignment, and aggregation. The available examples and their measurement
-boundaries are documented in [EVALUATION.md](EVALUATION.md).
+For benchmark reproduction, follow the original frame selection, preprocessing,
+alignment, and aggregation protocols described in [EVALUATION.md](EVALUATION.md).

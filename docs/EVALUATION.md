@@ -1,4 +1,4 @@
-# Evaluation examples and protocol boundaries
+# Evaluation
 
 ## TUM trajectory
 
@@ -7,9 +7,8 @@ the upstream conversion routine with `build_intrinsics=False`. The returned
 world-to-camera extrinsics are inverted to camera-to-world transforms. Export
 camera encodings use scalar-last quaternion order `[qx,qy,qz,qw]`, matching the
 original conversion; zero quaternions are rejected. Export
-timestamps are the real RGB timestamps for precisely the selected input frames,
-not fabricated frame numbers. TUM output order is
-`timestamp tx ty tz qx qy qz qw`.
+timestamps follow the RGB timestamps of the selected input frames. TUM output
+order is `timestamp tx ty tz qx qy qz qw`.
 
 `evaluate_tum.py` uses EVO 1.31.1. It associates timestamps with an explicit
 tolerance (default 0.01 seconds), optionally aligns SE(3) or Sim(3), and reports:
@@ -19,13 +18,14 @@ tolerance (default 0.01 seconds), optionally aligns SE(3) or Sim(3), and reports
 - adjacent-frame rotation RPE RMSE in degrees.
 
 All three metrics use the same aligned trajectory. RPE uses delta=1 frame and
-`all_pairs=False`. For a fully associated 90-frame sequence, counts are 90 for
-ATE and 89 for both RPEs. The command reports actual counts. Alignment is an
-evaluation choice and never feeds back into the quantizer or training recipe.
+`all_pairs=False`. The command reports the number of associated poses and pose
+pairs. Alignment is an evaluation choice and never feeds back into the quantizer
+or training recipe.
 
 Select the exact original sequences, source frames, association tolerance and
-aggregation rule before comparing with a paper table. The example processes
-one explicit sequence; it does not claim a full eight-sequence TUM reproduction.
+aggregation rule before comparing with a paper table. The helper evaluates one
+explicit sequence; benchmark-level results require aggregation across the
+original evaluation sequences.
 
 ## Depth
 
@@ -41,9 +41,9 @@ alignment and sequence aggregation if reproducing a benchmark table.
 The upstream StreamVGGT checkout contains task-specific depth, pose and
 multi-view-reconstruction evaluation code. Use those original loaders/scorers
 for Sintel, KITTI, Bonn, NeuralRGBD and reconstruction protocols, with the same
-fixed quantized adapter and checkpoint. ICP/TSDF/point sampling and normal
-consistency protocols are not replaced by simplified metrics here. This package
-ships focused TUM/depth examples rather than claiming all benchmark pipelines.
+fixed quantized adapter and checkpoint. The package provides TUM and depth
+helpers; reconstruction evaluation uses the upstream ICP, TSDF, point-sampling,
+and normal-consistency protocols.
 
 ## Comparisons
 

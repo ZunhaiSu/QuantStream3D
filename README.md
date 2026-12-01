@@ -7,15 +7,16 @@
 
 **Predominantly 2-bit geometric memory · Geometry-aligned distillation · Optimized packed inference**
 
-Zunhai Su* · Keyu Fan* · Ruishan Guo · Zhongzhu Zhou · Jingzehua Xu<br>
+Zunhai Su · Keyu Fan · Ruishan Guo · Zhongzhu Zhou · Jingzehua Xu<br>
 Bohan Sun · Hansen Feng · Ruihan Hu · Yik-Chung Wu · Ngai Wong<br>
-<sub>* Equal contribution</sub>
+
+[![HKU](https://img.shields.io/badge/HKU-006D5B?style=flat)](https://www.hku.hk/)
+[![Tsinghua](https://img.shields.io/badge/Tsinghua-660874?style=flat)](https://www.tsinghua.edu.cn/)
+[![University of Sydney](https://img.shields.io/badge/University_of_Sydney-012A4A?style=flat)](https://www.sydney.edu.au/)
+[![UCAS](https://img.shields.io/badge/UCAS-005BAC?style=flat)](https://www.ucas.ac.cn/)
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.27901-b31b1b.svg)](https://arxiv.org/abs/2611.27901)
 [![Models](https://img.shields.io/badge/🤗_Models-Hugging_Face-FFD21E.svg)](#checkpoints)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](#installation)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.5%2B-EE4C2C.svg)](#installation)
-[![License](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-4A6572.svg)](LICENSE.txt)
 
 **[Overview](#overview) · [Results](#results) · [Quick Start](#quick-start) · [Checkpoints](#checkpoints) · [Training](#training) · [Citation](#citation)**
 
@@ -79,7 +80,7 @@ Batch-one results cover eight independent 90-view requests under a 60-GiB budget
 
 ## 🛠️ Installation
 
-Use **Python 3.11+**. Install [PyTorch](https://pytorch.org/get-started/locally/) for your CUDA environment, then install QuantStream3D:
+Use **Python 3.11+** and install [PyTorch 2.5+](https://pytorch.org/get-started/locally/) for your CUDA environment, then install QuantStream3D:
 
 ```bash
 git clone https://github.com/ZunhaiSu/QuantStream3D.git
@@ -88,10 +89,10 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install the PyTorch build appropriate for your system, then:
-python -m pip install -e '.[cuda,eval,test,weights]'
+python -m pip install -e '.[cuda,weights]'
 ```
 
-Triton kernels require Linux and an NVIDIA CUDA GPU. For CPU reference examples and tests, install `'.[eval,test,weights]'` instead. Full-model execution additionally requires the relevant upstream source and its dependencies:
+Triton kernels require Linux and an NVIDIA CUDA GPU. Use `'.[weights]'` for the CPU reference implementation. Full-model execution also requires the upstream source and its dependencies:
 
 ```bash
 git clone https://github.com/wzzheng/StreamVGGT.git third_party/StreamVGGT
@@ -99,22 +100,13 @@ git -C third_party/StreamVGGT checkout 05682bcb05683c4c71522e9cb618fc8ca349063c
 # Install StreamVGGT's dependencies following its README.
 ```
 
-See [compatibility](docs/COMPATIBILITY.md) for source revisions and supported entry points.
-The STream3R inference command and the initial release's pruning-integration
-scope are documented there as well.
+See [compatibility](docs/COMPATIBILITY.md) for supported workflows and pruning-integration scope.
 
 <a id="quick-start"></a>
 
 ## 🚀 Quick Start
 
-### 1. Check the quantizer
-
-```bash
-python examples/quantize_cache.py --device cpu
-python -m pytest -q -m 'not cuda'
-```
-
-### 2. Run a sequence
+### 1. Run a sequence
 
 Download the adapted checkpoint, then pass a directory of chronologically named RGB images:
 
@@ -131,7 +123,7 @@ python examples/infer.py \
 
 Outputs contain camera pose, depth, depth confidence, 3D points, and point confidence. This example resizes images to a fixed patch-aligned size; use benchmark-specific preprocessing for [quantitative evaluation](docs/EVALUATION.md).
 
-Use `--backend torch` for the reference packed implementation. Both backends use the same quantization policy. An original upstream checkpoint can exercise the backend, but **the paper's full method uses the adapted checkpoint**.
+Use `--backend torch` for the packed reference implementation. Both backends use the same quantization policy and the released QAD-adapted weights.
 
 <details>
 <summary><strong>Run STream3R instead</strong></summary>
@@ -153,7 +145,7 @@ Both inference entry points work with the point-cloud export command below.
 
 </details>
 
-### 3. View the reconstructed scene
+### 2. View the reconstructed scene
 
 Export a colored point cloud without installing an additional visualization library:
 
@@ -165,7 +157,8 @@ python examples/export_pointcloud.py \
 
 Open the PLY in MeshLab, CloudCompare, or your preferred 3D viewer. The helper supports both backbones; its sampling and confidence filter are for visualization.
 
-### 4. Use the adapter in Python
+<details>
+<summary><strong>Python API</strong></summary>
 
 ```python
 import torch
@@ -183,25 +176,20 @@ with torch.no_grad(), QuantizedCache(model, mode="packed", backend="triton") as 
 
 The adapter modifies only the selected model instance and restores its methods on exit. Start each independent sequence with a fresh cache.
 
+</details>
+
 <a id="checkpoints"></a>
 
 ## 🤗 Checkpoints
 
-The release recipe uses **2,000 QAD updates** per backbone. Checkpoint packages contain inference parameters and method metadata; optimizer states and training logs are excluded.
+Both checkpoints use **2,000 QAD updates**. **2/4-bit describes the runtime KV cache; model weights retain their native precision.**
 
-| Model | Quantization | Weights |
-|:--|:--|:--|
-| QuantStream3D–StreamVGGT | Per-channel K/V, 2/4-bit, paired Q/K H64 | [Hugging Face · 5.03 GB](https://huggingface.co/zunhai/QuantStream3D-StreamVGGT) |
-| QuantStream3D–STream3R | Per-channel K/V, 2/4-bit, paired Q/K H64 | [Hugging Face · 4.76 GB](https://huggingface.co/zunhai/QuantStream3D-STream3R) |
+| Checkpoint | Weights |
+|:--|:--|
+| QuantStream3D–StreamVGGT | [Hugging Face · 5.03 GB](https://huggingface.co/zunhai/QuantStream3D-StreamVGGT) |
+| QuantStream3D–STream3R | [Hugging Face · 4.76 GB](https://huggingface.co/zunhai/QuantStream3D-STream3R) |
 
-```bash
-python scripts/download_checkpoint.py --model streamvggt
-python scripts/download_checkpoint.py --model stream3r
-```
-
-The downloader pins the verified model revisions and checks file sizes and SHA256 digests.
-
-Checkpoints preserve native model-weight precision: **2/4-bit describes the runtime KV cache**, not model-weight compression. See [CHECKPOINTS.md](docs/CHECKPOINTS.md) for download and integrity instructions.
+The [download helper](scripts/download_checkpoint.py) verifies pinned revisions, file sizes, and SHA256 digests. See [checkpoint instructions](docs/CHECKPOINTS.md) for supported formats and manual verification.
 
 <a id="training"></a>
 
@@ -227,9 +215,15 @@ See [training](docs/TRAINING.md) for the objective and optimizer, and [data prep
 | Paired K/V encoding | Group statistics, affine quantization, and byte packing | Fewer launches for cache writes |
 | Historical reads | Packed decode into history-plus-current operands | Removes separate decoded-frame buffers and concatenation copies |
 
-Native floating-point SDPA consumes the resulting operands. This is real packed-cache inference; the kernels do not claim low-bit attention matrix multiplication.
+The fused kernels construct floating-point attention operands from physically packed KV; native SDPA performs attention.
+
+<details>
+<summary><strong>Kernel validation and profiling commands</strong></summary>
 
 ```bash
+python -m pip install -e '.[test,eval]'
+python examples/quantize_cache.py --device cpu
+python -m pytest -q -m 'not cuda'
 python examples/kernel_parity.py --tokens 1004
 python -m pytest -q -m cuda
 
@@ -243,6 +237,8 @@ python examples/profile.py \
 
 Run matched original inference with `--mode native --backend torch` in a separate process. See [PROFILING.md](docs/PROFILING.md) for timing, memory, warmup, and tracing.
 
+</details>
+
 ## Repository guide
 
 | Path | Contents |
@@ -250,7 +246,7 @@ Run matched original inference with `--mode native --backend torch` in a separat
 | [`src/quantstream3d/`](src/quantstream3d) | Quantizer, packed runtime, QAD objective, and Triton kernels |
 | [`examples/`](examples) | Inference, training, profiling, export, and evaluation |
 | [`configs/`](configs) | Method recipes and checkpoint manifest |
-| [`docs/`](docs) | Model cards, data, training, evaluation, and implementation |
+| [`docs/`](docs) | Checkpoint, data, training, evaluation, and implementation guides |
 | [`tests/`](tests) | Quantization, cache lifecycle, gradients, metrics, and CUDA parity |
 
 ## Citation

@@ -12,8 +12,8 @@
    while keeping autograd edges reachable from predictions until backward.
 4. Evaluate the selected original StreamVGGT distillation definitions in FP32.
    Loss weights are camera 20, depth 20, point map 10. The tracking term is zero
-   in this example. The original raw 9D camera loss, per-view alignment and
-   confidence weighting are preserved; no new geometric objective is claimed.
+   in this example. The original raw 9D camera loss, per-view alignment, and
+   confidence weighting are preserved.
 5. Reject invalid targets, empty masks, nonfinite losses or gradients. Update
    once per full clip, not after each frame. Never retain a cache across updates.
 
@@ -34,6 +34,5 @@ there is no automatic resume or optimizer/RNG recovery path.
 The trainer uses the exported clip interface in [DATA.md](DATA.md). Reproducing
 the original online sampling requires the same dataset mixture, augmentation,
 world size, and chronological clips; a cached manifest freezes augmentation.
-Benchmark ground truth is not used for adaptation. The kernel backend is
-inference-only: simulated-quantized training tensors do not provide inference
-storage savings.
+Benchmark ground truth is not used for adaptation. Training uses differentiable
+simulated quantization; the packed kernel backend serves inference.

@@ -1,80 +1,48 @@
 # Pretrained checkpoints
 
-QuantStream3D checkpoints contain native-precision model parameters after
-**Geometry-Aligned Quantization-Aware Distillation**. The inference cache uses
-predominantly 2-bit K/V, with 4-bit protection for the first frame or global
-attention in layer 14. The same policy is applied to both K and V; Q/K use a
-paired H64 rotation. Weight tensors are not quantized.
+Both backbones use **2,000 updates of Geometry-Aligned Quantization-Aware
+Distillation**. The released model parameters retain their native precision;
+2/4-bit quantization applies to the historical global-attention KV cache.
+The shared per-channel policy protects the first frame or global attention in
+layer 14 at 4 bits and uses paired Q/K H64 rotation.
 
-## StreamVGGT
+| Checkpoint | Download | Size |
+|:--|:--|--:|
+| QuantStream3D–StreamVGGT | [Hugging Face](https://huggingface.co/zunhai/QuantStream3D-StreamVGGT) | 5.03 GB |
+| QuantStream3D–STream3R | [Hugging Face](https://huggingface.co/zunhai/QuantStream3D-STream3R) | 4.76 GB |
 
-- **Training:** 2,000 updates, joint transformer-block and geometry-head adaptation.
-- **Backbone:** [StreamVGGT](https://github.com/wzzheng/StreamVGGT).
-- **Recipe:** [streamvggt.json](../configs/streamvggt.json).
-- **Weights:** [zunhai/QuantStream3D-StreamVGGT](https://huggingface.co/zunhai/QuantStream3D-StreamVGGT).
-- **Size:** 5.03 GB of tensor data, 1,797 tensors, five safetensors shards.
+## Download
 
-## STream3R
-
-- **Training:** 2,000 updates, joint transformer-block and geometry-head adaptation.
-- **Backbone:** [STream3R](https://github.com/NIRVANALAN/STream3R).
-- **Recipe:** the same per-channel 2/4-bit policy and paired Q/K H64.
-- **Weights:** [zunhai/QuantStream3D-STream3R](https://huggingface.co/zunhai/QuantStream3D-STream3R).
-- **Size:** 4.76 GB of tensor data, 1,403 tensors, five safetensors shards.
-
-Verified source digests, per-file SHA256, exact byte sizes, and immutable model
-revisions are recorded in [the checkpoint manifest](../configs/checkpoints.json).
-Both releases were checked against the source tensors before publication.
-
-From the repository root, download either model with:
+From the repository root:
 
 ```bash
+python -m pip install -e '.[weights]'
 python scripts/download_checkpoint.py --model streamvggt
 python scripts/download_checkpoint.py --model stream3r
 ```
 
-The helper downloads the pinned revision into `checkpoints/quantstream3d_<model>`
-and verifies every declared file. Install the `weights` extra first:
-`python -m pip install -e '.[weights]'`.
+Each command downloads the selected model into
+`checkpoints/quantstream3d_<model>`. The helper pins the release revision and
+verifies file sizes and SHA256 digests against the
+[checkpoint manifest](../configs/checkpoints.json).
 
-## Loading and verification
+## Load
 
-The loader accepts a tensor-only `.pt` state dictionary, a single `.safetensors`
-file, or a directory with `model.safetensors.index.json` and its shards. Full
-model loading is strict: missing or unexpected keys are errors. Pass the
-directory directly as `--checkpoint` for a sharded release.
+Pass the downloaded directory directly as `--checkpoint` to the corresponding
+inference example. The loader also accepts tensor-only `.pt` files and single
+`.safetensors` files. Model loading is strict: missing or unexpected tensor keys
+raise an error.
 
-Each exported model is accompanied by `quantstream3d.json` and a SHA256 manifest.
-Verify downloaded files before use:
+Each release includes five safetensors shards, `model.safetensors.index.json`,
+`recipe.json`, `quantstream3d.json`, and `SHA256SUMS`. For manual verification:
 
 ```bash
 cd checkpoints/quantstream3d_streamvggt
 shasum -a 256 -c SHA256SUMS
 ```
 
-## Preparing a weights-only release
+## Licenses
 
-Maintainers can export an original verified training checkpoint without
-shipping optimizer state, RNG snapshots, private paths, or training logs:
-
-```bash
-python scripts/export_checkpoint.py \
-  --source /path/to/verified_2000_update_checkpoint.pt \
-  --sha256 SOURCE_CHECKPOINT_SHA256 \
-  --backbone streamvggt \
-  --output /path/to/quantstream3d_streamvggt
-```
-
-Export verifies the full source digest, update count, policy, finite tensor
-values, and exact tensor equality after serialization. It preserves dtype and
-splits the model into approximately 1-GiB safetensors shards. The source
-checkpoint is read-only; release files are written into a new directory.
-
-## Model use
-
-Checkpoints are intended for research on streaming depth, pose, reconstruction,
-and KV-cache compression. Their behavior inherits the underlying geometric
-models and depends on image quality, motion, calibration, and scene coverage.
-The five-benchmark evaluation does not establish accuracy for every scene or
-sequence length. Retain the base model's applicable terms when redistributing
-or using adapted weights; see [third-party notices](../THIRD_PARTY_NOTICES.md).
+StreamVGGT-derived weights are distributed under CC BY-NC-SA 4.0; STream3R-derived
+weights retain the S-Lab License 1.0. See each model card and the
+[third-party notices](../THIRD_PARTY_NOTICES.md) for the applicable terms.
