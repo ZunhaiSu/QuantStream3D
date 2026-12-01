@@ -92,10 +92,11 @@ source .venv/bin/activate
 python -m pip install -e '.[cuda,eval,test,weights]'
 ```
 
-Triton kernels require Linux and an NVIDIA CUDA GPU. For CPU quantization examples and unit tests, install `'.[test]'` instead. Full-model execution additionally requires the relevant upstream source and its dependencies:
+Triton kernels require Linux and an NVIDIA CUDA GPU. For CPU reference examples and tests, install `'.[eval,test,weights]'` instead. Full-model execution additionally requires the relevant upstream source and its dependencies:
 
 ```bash
 git clone https://github.com/wzzheng/StreamVGGT.git third_party/StreamVGGT
+git -C third_party/StreamVGGT checkout 05682bcb05683c4c71522e9cb618fc8ca349063c
 # Install StreamVGGT's dependencies following its README.
 ```
 
@@ -133,6 +134,26 @@ Outputs contain camera pose, depth, depth confidence, 3D points, and point confi
 
 Use `--backend torch` for the reference packed implementation. Both backends use the same quantization policy. An original upstream checkpoint can exercise the backend, but **the paper's full method uses the adapted checkpoint**.
 
+<details>
+<summary><strong>Run STream3R instead</strong></summary>
+
+```bash
+git clone https://github.com/NIRVANALAN/STream3R.git third_party/STream3R
+git -C third_party/STream3R checkout 7bdca8cf7ec206ff8b08c0941ad8286d72087d4f
+# Install STream3R's dependencies following its README.
+
+python scripts/download_checkpoint.py --model stream3r
+python examples/infer_stream3r.py \
+  --upstream third_party/STream3R \
+  --checkpoint checkpoints/quantstream3d_stream3r \
+  --images data/my_sequence/rgb --backend triton \
+  --output outputs/my_sequence.npz
+```
+
+Both inference entry points work with the point-cloud export command below.
+
+</details>
+
 ### 3. View the reconstructed scene
 
 Export a colored point cloud without installing an additional visualization library:
@@ -169,7 +190,7 @@ The adapter modifies only the selected model instance and restores its methods o
 
 The release recipe uses **2,000 QAD updates** per backbone. Checkpoint packages contain inference parameters and method metadata; optimizer states and training logs are excluded.
 
-| Model | Quantization | Release information |
+| Model | Quantization | Weights |
 |:--|:--|:--|
 | QuantStream3D–StreamVGGT | Per-channel K/V, 2/4-bit, paired Q/K H64 | [Hugging Face · 5.03 GB](https://huggingface.co/zunhai/QuantStream3D-StreamVGGT) |
 | QuantStream3D–STream3R | Per-channel K/V, 2/4-bit, paired Q/K H64 | [Hugging Face · 4.76 GB](https://huggingface.co/zunhai/QuantStream3D-STream3R) |
@@ -187,7 +208,7 @@ Checkpoints preserve native model-weight precision: **2/4-bit describes the runt
 
 ## 🧠 Training
 
-Geometry-Aligned QAD uses chronological clips from **MVS-Synth and PointOdyssey-TRAIN**. A frozen original-precision teacher supervises a student that creates, reads, and updates its own simulated-quantized history. Joint updates cover transformer blocks and geometry heads.
+Geometry-Aligned QAD uses chronological clips from **MVS-Synth and PointOdyssey-TRAIN**. A frozen original-precision teacher supervises a student that creates, reads, and updates its own simulated-quantized history. Joint updates cover transformer blocks and geometry heads. Train StreamVGGT with:
 
 ```bash
 torchrun --standalone --nproc_per_node=4 examples/train.py \

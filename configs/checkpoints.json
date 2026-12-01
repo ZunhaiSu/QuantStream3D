@@ -42,7 +42,7 @@
         }
       },
       "hf_repo_id": "zunhai/QuantStream3D-StreamVGGT",
-      "hf_revision": "04bf4f5f1ac4bfb6f561bb9d4df1e87292da4bb7"
+      "hf_revision": "74e3530702de18b21fdb8aa825100457e8a19acd"
     },
     "stream3r": {
       "status": "published",
@@ -85,7 +85,7 @@
         }
       },
       "hf_repo_id": "zunhai/QuantStream3D-STream3R",
-      "hf_revision": "e6270e3aaa1d208db34d251da89baff6d65571b9"
+      "hf_revision": "d0402b972bd4de6e82f6c3cf0e1775057f15b689"
     }
   }
 }
