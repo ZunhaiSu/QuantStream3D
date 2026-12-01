@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "models": {
+    "streamvggt": {
+      "status": "verified_export_pending_upload",
+      "completed_updates": 2000,
+      "tensor_count": 1797,
+      "tensor_bytes": 5026150064,
+      "source_checkpoint_sha256": "eb320293543a6cf9a50ff924ec7b1d06969f62a00c3e9669b1d423b810f947aa",
+      "files": {
+        "model-00001-of-00005.safetensors": {
+          "sha256": "fa3e3bb5dcbdbae47151e133b4e25c8785b471be97fa6d03e3bb864d6bfb36ff",
+          "bytes": 1066388240
+        },
+        "model-00002-of-00005.safetensors": {
+          "sha256": "a77d73f2849005214dd39ab223a28f2b3d5d87c5d8911418c1c7226ea85c4742",
+          "bytes": 1070919608
+        },
+        "model-00003-of-00005.safetensors": {
+          "sha256": "f1d2e209ed4f07af1907bbf079f15ba82d7771ed42cc04238bdfbe717d1af41e",
+          "bytes": 1062530032
+        },
+        "model-00004-of-00005.safetensors": {
+          "sha256": "14011635f897cd6ef9610152fe874b0e0fe7c6991cec78d7f2e3f2250d42d2b2",
+          "bytes": 1041118252
+        },
+        "model-00005-of-00005.safetensors": {
+          "sha256": "1f044b9d1648edf1f3a413611710638ca4e45d567d33c207e433cab029116ba0",
+          "bytes": 785408276
+        }
+      },
+      "hf_repo_id": "zunhai/QuantStream3D-StreamVGGT"
+    },
+    "stream3r": {
+      "status": "verified_export_pending_upload",
+      "completed_updates": 2000,
+      "tensor_count": 1403,
+      "tensor_bytes": 4762384480,
+      "source_checkpoint_sha256": "5d8f40029dd2793564897949eb16d151b4c991b1ce688c597ddec17b095e7fdc",
+      "files": {
+        "model-00001-of-00005.safetensors": {
+          "sha256": "14d6386fe24fc2f85f91197d7eab09f10ec818065a2f42690534a9035ed1971c",
+          "bytes": 1066388240
+        },
+        "model-00002-of-00005.safetensors": {
+          "sha256": "5455a25a4a8549ec6b99687c4493aca96e9eed0f5e74263873bf03ada3172165",
+          "bytes": 1070919608
+        },
+        "model-00003-of-00005.safetensors": {
+          "sha256": "093753e5bf3c67fef1e5cf7721a2338b211c93df122bae8244ad066940f72e2a",
+          "bytes": 1062530032
+        },
+        "model-00004-of-00005.safetensors": {
+          "sha256": "1624e5c8edabdeb864f34c374b77d54ae09b39d69e3c93ce1d330728bf2e8b84",
+          "bytes": 1041118252
+        },
+        "model-00005-of-00005.safetensors": {
+          "sha256": "d1f2d4cd6f0f7bd2b14630b35bf82bf96cbd18e8dbc000e5e8c3e03958a5c772",
+          "bytes": 521587428
+        }
+      },
+      "hf_repo_id": "zunhai/QuantStream3D-STream3R"
+    }
+  }
+}

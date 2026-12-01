@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 112" role="img" aria-labelledby="title">
+  <title id="title">QuantStream3D: geometric memory in low bits</title>
+  <g stroke="#44566d" stroke-width="2.8" stroke-linejoin="round">
+    <path d="M15 38 45 21 75 38 45 56Z" fill="#bdeef3"/>
+    <path d="M15 38V73L45 91V56Z" fill="#00acc1"/>
+    <path d="M45 56 75 38V73L45 91Z" fill="#008b9b"/>
+    <path d="M68 57 98 40 128 57 98 75Z" fill="#bdeef3"/>
+    <path d="M68 57V92L98 109V75Z" fill="#00acc1"/>
+    <path d="M98 75 128 57V92L98 109Z" fill="#008b9b"/>
+    <path d="M68 18 98 1 128 18 98 36Z" fill="#fff1a8"/>
+    <path d="M68 18V53L98 70V36Z" fill="#ffc400"/>
+    <path d="M98 36 128 18V53L98 70Z" fill="#e4a700"/>
+  </g>
+  <g fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="26" text-anchor="middle">
+    <text x="30" y="71">2</text><text x="83" y="90">2</text>
+  </g>
+  <text x="83" y="51" fill="#44566d" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" text-anchor="middle">4</text>
+</svg>

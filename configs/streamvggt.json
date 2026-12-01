@@ -1,0 +1,19 @@
+{
+  "model": "StreamVGGT",
+  "method": "QuantStream3D",
+  "qad_updates": 2000,
+  "quantized_scope": "historical global-attention K/V",
+  "grouping": "per-channel K and V",
+  "group_size": 64,
+  "group_axis": "consecutive tokens within each original frame, head, and channel",
+  "ordinary_bits": 2,
+  "protected_bits": 4,
+  "protected_first_frame": true,
+  "protected_global_layer_index": 14,
+  "protection_rule": "first frame OR protected global layer",
+  "paired_qk_rotation": "normalized Sylvester Hadamard, width 64, after Q/K norm and RoPE",
+  "rotate_v": false,
+  "special_token_exemption": false,
+  "quantize_weights": false,
+  "quantize_queries": false
+}

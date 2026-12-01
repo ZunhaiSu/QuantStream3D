@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use QuantStream3D, please cite our paper."
+type: software
+title: "QuantStream3D: Geometry-Aligned Low-Bit KV Cache Quantization for Streaming Visual Geometry Transformers"
+version: 0.1.0
+license: CC-BY-NC-SA-4.0
+repository-code: "https://github.com/ZunhaiSu/QuantStream3D"
+url: "https://arxiv.org/abs/2611.27901"
+authors:
+  - family-names: Su
+    given-names: Zunhai
+  - family-names: Fan
+    given-names: Keyu
+  - family-names: Guo
+    given-names: Ruishan
+  - family-names: Zhou
+    given-names: Zhongzhu
+  - family-names: Xu
+    given-names: Jingzehua
+  - family-names: Sun
+    given-names: Bohan
+  - family-names: Feng
+    given-names: Hansen
+  - family-names: Hu
+    given-names: Ruihan
+  - family-names: Wu
+    given-names: Yik-Chung
+  - family-names: Wong
+    given-names: Ngai
+identifiers:
+  - type: doi
+    value: 10.48550/arXiv.2611.27901
