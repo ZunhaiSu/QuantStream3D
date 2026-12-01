@@ -10,10 +10,10 @@
 Zunhai Su · Keyu Fan · Ruishan Guo · Zhongzhu Zhou · Jingzehua Xu<br>
 Bohan Sun · Hansen Feng · Ruihan Hu · Yik-Chung Wu · Ngai Wong<br>
 
-[![HKU](https://img.shields.io/badge/HKU-006D5B?style=flat)](https://www.hku.hk/)
-[![Tsinghua](https://img.shields.io/badge/Tsinghua-660874?style=flat)](https://www.tsinghua.edu.cn/)
-[![University of Sydney](https://img.shields.io/badge/University_of_Sydney-012A4A?style=flat)](https://www.sydney.edu.au/)
-[![UCAS](https://img.shields.io/badge/UCAS-005BAC?style=flat)](https://www.ucas.ac.cn/)
+[![The University of Hong Kong](https://img.shields.io/badge/The_University_of_Hong_Kong-006D5B?style=flat)](https://www.hku.hk/)
+[![Tsinghua University](https://img.shields.io/badge/Tsinghua_University-660874?style=flat)](https://www.tsinghua.edu.cn/en/)
+[![The University of Sydney](https://img.shields.io/badge/The_University_of_Sydney-012A4A?style=flat)](https://www.sydney.edu.au/)
+[![University of Chinese Academy of Sciences](https://img.shields.io/badge/University_of_Chinese_Academy_of_Sciences-005BAC?style=flat)](https://english.ucas.ac.cn/)
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.27901-b31b1b.svg)](https://arxiv.org/abs/2611.27901)
 [![Models](https://img.shields.io/badge/🤗_Models-Hugging_Face-FFD21E.svg)](#checkpoints)
@@ -189,7 +189,7 @@ Both checkpoints use **2,000 QAD updates**. **2/4-bit describes the runtime KV c
 | QuantStream3D–StreamVGGT | [Hugging Face · 5.03 GB](https://huggingface.co/zunhai/QuantStream3D-StreamVGGT) |
 | QuantStream3D–STream3R | [Hugging Face · 4.76 GB](https://huggingface.co/zunhai/QuantStream3D-STream3R) |
 
-The [download helper](scripts/download_checkpoint.py) verifies pinned revisions, file sizes, and SHA256 digests. See [checkpoint instructions](docs/CHECKPOINTS.md) for supported formats and manual verification.
+The [download helper](scripts/download_checkpoint.py) verifies pinned revisions, file sizes, and SHA256 digests. See [checkpoint instructions](docs/CHECKPOINTS.md) for download and loading details.
 
 <a id="training"></a>
 

@@ -15,8 +15,6 @@ def main():
     root = Path(__file__).resolve().parents[1]
     manifest = json.loads((root / "configs/checkpoints.json").read_text())
     entry = manifest["models"][args.model]
-    if entry["status"] != "published":
-        parser.error("Weight upload is not complete. See docs/CHECKPOINTS.md for current status.")
     from huggingface_hub import snapshot_download
 
     target = Path(args.output) / f"quantstream3d_{args.model}"
@@ -24,7 +22,7 @@ def main():
         repo_id=entry["hf_repo_id"],
         revision=entry["hf_revision"],
         local_dir=target,
-        allow_patterns=list(entry["files"]) + ["README.md", "LICENSE.txt", "recipe.json"],
+        allow_patterns=list(entry["files"]) + ["README.md", "LICENSE.txt"],
     )
     for filename, expected in entry["files"].items():
         path = target / filename

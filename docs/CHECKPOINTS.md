@@ -33,13 +33,9 @@ inference example. The loader also accepts tensor-only `.pt` files and single
 `.safetensors` files. Model loading is strict: missing or unexpected tensor keys
 raise an error.
 
-Each release includes five safetensors shards, `model.safetensors.index.json`,
-`recipe.json`, `quantstream3d.json`, and `SHA256SUMS`. For manual verification:
-
-```bash
-cd checkpoints/quantstream3d_streamvggt
-shasum -a 256 -c SHA256SUMS
-```
+Each release contains five safetensors shards, `model.safetensors.index.json`,
+the runtime policy in `recipe.json`, the model card, and the license. Download
+integrity is checked automatically against the code repository's manifest.
 
 ## Licenses
 

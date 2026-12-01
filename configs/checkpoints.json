@@ -2,11 +2,8 @@
   "schema_version": 1,
   "models": {
     "streamvggt": {
-      "status": "published",
-      "completed_updates": 2000,
-      "tensor_count": 1797,
-      "tensor_bytes": 5026150064,
-      "source_checkpoint_sha256": "eb320293543a6cf9a50ff924ec7b1d06969f62a00c3e9669b1d423b810f947aa",
+      "hf_repo_id": "zunhai/QuantStream3D-StreamVGGT",
+      "hf_revision": "19ab2a3d78f2a87adf50fc4505926c0f353bc3d4",
       "files": {
         "model-00001-of-00005.safetensors": {
           "sha256": "fa3e3bb5dcbdbae47151e133b4e25c8785b471be97fa6d03e3bb864d6bfb36ff",
@@ -32,24 +29,15 @@
           "sha256": "a9c968ee69249806d57e4d927865c6ea426044ec7c632f5b9684d9035bce2f55",
           "bytes": 163950
         },
-        "quantstream3d.json": {
-          "sha256": "8c00a38b08c9f2c3b2fdc29cd018a74b740bf634fb5c437f679e3120ca975d68",
-          "bytes": 1236
-        },
-        "SHA256SUMS": {
-          "sha256": "073599f022f0e2ace019f3a0013ac48e5e11101463678ac101bbec8b13cfde02",
-          "bytes": 675
+        "recipe.json": {
+          "sha256": "9fda55b91198926f1bd6592f71446eb473e1153242e2df187cee414a9f934436",
+          "bytes": 662
         }
-      },
-      "hf_repo_id": "zunhai/QuantStream3D-StreamVGGT",
-      "hf_revision": "74e3530702de18b21fdb8aa825100457e8a19acd"
+      }
     },
     "stream3r": {
-      "status": "published",
-      "completed_updates": 2000,
-      "tensor_count": 1403,
-      "tensor_bytes": 4762384480,
-      "source_checkpoint_sha256": "5d8f40029dd2793564897949eb16d151b4c991b1ce688c597ddec17b095e7fdc",
+      "hf_repo_id": "zunhai/QuantStream3D-STream3R",
+      "hf_revision": "29532281802a12c60441db8e54629430cbd59455",
       "files": {
         "model-00001-of-00005.safetensors": {
           "sha256": "14d6386fe24fc2f85f91197d7eab09f10ec818065a2f42690534a9035ed1971c",
@@ -75,17 +63,11 @@
           "sha256": "5027c0f372fe9db4d3b3e42602264999a5fd45cb967b70b6752c54e316419ef3",
           "bytes": 119721
         },
-        "quantstream3d.json": {
-          "sha256": "190705b3a4eb36382946b31e04ebd1fb5c675080f402a7e91f92fc54ede70a44",
-          "bytes": 1234
-        },
-        "SHA256SUMS": {
-          "sha256": "1fc8421dead7aee7c051be4ab4cec6818bd145e63f54773c0c16d8f4eba59c12",
-          "bytes": 675
+        "recipe.json": {
+          "sha256": "860e38780917c1c18821a432a8a34ca2beed9db70162cb883fa5e452621f2970",
+          "bytes": 660
         }
-      },
-      "hf_repo_id": "zunhai/QuantStream3D-STream3R",
-      "hf_revision": "d0402b972bd4de6e82f6c3cf0e1775057f15b689"
+      }
     }
   }
 }
