@@ -65,13 +65,13 @@ Distances are in meters. Quantized baselines use their KV-quantization component
 
 | Complete StreamVGGT inference on H20 | Original | QuantStream3D | Improvement |
 |:--|--:|--:|:--|
-| Request latency, batch 1 | 21.94 s | 16.93 s | **23.1% lower** |
+| Inference time, batch 1 (720 views) | 175.73 s | 135.14 s | **23.1% lower** |
 | Peak allocated memory, batch 1 | 15.40 GiB | 8.26 GiB | **46.3% lower** |
 | Persistent KV storage, batch 1 | 8.27 GiB | 1.64 GiB | **5.05× compression** |
 | Maximum batch size, 120-GiB budget | 5 | 27 | **5.4× capacity** |
 | Peak throughput, 120-GiB budget | 4.700 frames/s | 7.835 frames/s | **Up to 1.67×** |
 
-Measurements use independent 90-view requests. Capacity and peak throughput are separate operating points. Efficiency comparisons use the same pretrained weights to isolate the backend; geometric-accuracy results use QAD weights. Timings include the backbone and prediction heads, after loading and preprocessing. Physical KV storage includes quantization parameters and padding. See [profiling](docs/PROFILING.md) for the full measurement boundaries.
+Batch-one results cover eight independent 90-view requests under a 60-GiB budget; batch scaling uses a 120-GiB budget on the same H20. Capacity and peak throughput are separate operating points. Efficiency comparisons use the same pretrained weights to isolate the backend; geometric-accuracy results use QAD weights. Timings include the backbone and prediction heads, after loading and preprocessing. Physical KV storage includes quantization parameters and padding. See [profiling](docs/PROFILING.md) for the full measurement boundaries.
 
 <p align="center"><img src="assets/efficiency.png" width="95%" alt="Measured complete-inference efficiency and batch scaling on H20."></p>
 
